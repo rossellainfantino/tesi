@@ -1,6 +1,3 @@
-"""POD-CNF (Sezione 3 di Violante, Franco, Manzoni, arXiv:2611.02787) e Fig. 4.
-
-    Phi(mu, z) = V phi(mu, z),   z ~ N(0, I_n)
 
 V è la base POD, phi un RealNVP condizionato a mu (strati affini alternati),
 addestrato minimizzando la log-verosimiglianza negativa dei coefficienti POD.
