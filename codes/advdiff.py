@@ -187,8 +187,8 @@ def _solve_worker(args):
     return _fom.solve(*args)
 
 
-def solve_many(mu, theta, h=H, processes=None):
-    """Risolve in parallelo una lista di coppie (mu, theta)."""
+def solve_many(mu, theta, h=H, processes=None):  
+    """Risolve in parallelo le PDE per una lista di coppie (mu, theta). I (mu, theta) che prende in input sono """
     with Pool(processes or os.cpu_count(), _init_worker, (h,)) as pool:
         return np.array(pool.map(_solve_worker, list(zip(mu, theta)), 20))
 
