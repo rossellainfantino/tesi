@@ -1,3 +1,9 @@
+# Questo è il programma per creare il dataset. Crea soluzioni con FOM. 
+# Ci sono due opzioni da passare in input: plot o dataset. 
+# Con il comando plot, puoi dare in input \mu, il numero di simulazioni, il seme del generatore di numeri casuali e
+# il nome del file png in cui vengono salvati. Altrimenti lo fa con dei valori default. 
+# Con il comando dataset, viene generato un grande numero di simulazioni per costruire il dataset. Prende in input il numero 
+# di dati nel dataset, il seme del generatore (che è lo stesso per mu e per teta) e il nome del file contenente il dataset. 
 
 import argparse
 import os
