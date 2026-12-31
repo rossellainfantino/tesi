@@ -26,8 +26,8 @@ def sample_theta(size, rng=None):
 _fom = None
 
 LX, LY = 3.0, 2.0
-CENTERS = np.array([[0.95, 0.70], [1.50, 1.35], [2.05, 0.70]])  # dalle figure
-RADIUS = 0.25                                                   # dalle figure
+CENTERS = np.array([[0.95, 0.70], [1.50, 1.35], [2.05, 0.70]]) 
+RADIUS = 0.25                                                   
 C_RANGE = (-5.0, 5.0)
 KAPPA_RANGE = (0.0025, 0.005)
 ALPHA_RANGE = (-np.pi / 4, np.pi / 4)
@@ -45,7 +45,6 @@ def _solve_worker(args):
 
 def solve_many(mu, theta, h=H, processes=None):
     """Risolve in parallelo una lista di coppie (mu, theta)."""
-    # "spawn" e non "fork": MPI e PETSc non sopravvivono a un fork
     ctx = get_context("spawn")
     with ctx.Pool(processes or os.cpu_count(), _init_worker, (h,)) as pool:
         out = np.array(pool.map(_solve_worker, list(zip(mu, theta)), 20))
