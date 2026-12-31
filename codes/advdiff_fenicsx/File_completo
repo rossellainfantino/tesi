@@ -14,8 +14,8 @@ from petsc4py import PETSc
 from scipy.spatial import Delaunay
 
 LX, LY = 3.0, 2.0
-CENTERS = np.array([[0.95, 0.70], [1.50, 1.35], [2.05, 0.70]])  # dalle figure
-RADIUS = 0.25                                                   # dalle figure
+CENTERS = np.array([[0.95, 0.70], [1.50, 1.35], [2.05, 0.70]])  
+RADIUS = 0.25                                                   
 C_RANGE = (-5.0, 5.0)
 KAPPA_RANGE = (0.0025, 0.005)
 ALPHA_RANGE = (-np.pi / 4, np.pi / 4)
@@ -40,7 +40,7 @@ def make_mesh(h=H, n_smooth=40):
             d = np.minimum(d, np.linalg.norm(p - c, axis=1) - RADIUS)
         return d
 
-    # Reticolo esagonale all'interno, poi regolarizzato (smoothing laplaciano)
+    # Reticolo esagonale all'interno, poi regolarizzato
     gx, gy = np.meshgrid(np.arange(0, LX, h), np.arange(0, LY, h * 3**0.5 / 2))
     gx[1::2] += h / 2
     inner = np.column_stack([gx.ravel(), gy.ravel()])
@@ -116,7 +116,6 @@ class AdvDiffFOM:
         return ksp
 
     def _solve_stokes(self):
-        """Cinque problemi di Stokes (elemento MINI), uno per ogni dato di base."""
         cell = self.mesh.basix_cell()
         P1 = basix.ufl.element("Lagrange", cell, 1)
         bubble = basix.ufl.element("Bubble", cell, 3)
@@ -138,7 +137,6 @@ class AdvDiffFOM:
         dofs = fem.locate_dofs_topological((W.sub(0), Vb), fdim, facets)
 
         def boundary_data(k):
-            """k = 0, 1: ingresso lungo x, y; k = 2, 3, 4: rotazione dei cilindri."""
             def f(x):
                 val = np.zeros((2, x.shape[1]))
                 if k < 2:
@@ -207,7 +205,6 @@ class AdvDiffFOM:
         return u
 
     def to_function(self, u):
-        """Vettore nodale -> fem.Function, per usarlo in altre forme di FEniCS."""
         f = fem.Function(self.V, name="u")
         f.x.array[:] = u[self._perm]
         return f
