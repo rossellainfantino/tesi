@@ -1,11 +1,3 @@
-"""FOM avvezione-diffusione, versione FEniCSx (DOLFINx).
-
-Installazione (provato con DOLFINx 0.11):
-    conda create -n fenicsx -c conda-forge "fenics-dolfinx=0.11" mpich petsc4py scipy matplotlib
-Uso:
-    python advdiff_fenics.py plot
-    python advdiff_fenics.py dataset --n 6400
-"""
 
 import argparse
 import os
