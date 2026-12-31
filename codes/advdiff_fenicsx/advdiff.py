@@ -23,11 +23,7 @@ ALPHA_RANGE = (-np.pi / 4, np.pi / 4)
 H = 0.0485  # passo della griglia, scelto per avere Nh vicino a 2763
 
 class AdvDiffFOM:
-    """Solutore a elementi finiti (DOLFINx) per la concentrazione u.
-
-    I vettori in ingresso e in uscita seguono la numerazione di self.nodes;
-    DOLFINx rinumera i gdl al suo interno e self._perm fa da traduttore.
-    """
+    """Solutore a elementi finiti (DOLFINx) per la concentrazione u. """
 
     def __init__(self, h=H):
         self.nodes, self.cells = make_mesh(h)
