@@ -51,8 +51,6 @@ class AdvDiffFOM:
             self.V, lambda x: np.isclose(x[0], 0))
 
         self._solve_stokes()
-        # b è lineare in [cos a, sin a, c1, c2, c3]: anche la matrice di
-        # trasporto lo è, quindi basta assemblarne cinque una volta sola.
         self._C = [self._assemble(ufl.dot(b, ufl.grad(u)) * v * ufl.dx)
                    for b in self._b]
 
@@ -82,7 +80,6 @@ class AdvDiffFOM:
         return ksp
 
     def _solve_stokes(self):
-        """Cinque problemi di Stokes (elemento MINI), uno per ogni dato di base."""
         cell = self.mesh.basix_cell()
         P1 = basix.ufl.element("Lagrange", cell, 1)
         bubble = basix.ufl.element("Bubble", cell, 3)
@@ -94,7 +91,7 @@ class AdvDiffFOM:
         (w, p), (v, q) = ufl.TrialFunctions(W), ufl.TestFunctions(W)
         a = (ufl.inner(ufl.grad(w), ufl.grad(v))
              - p * ufl.div(v) - q * ufl.div(w)) * ufl.dx
-        # Dirichlet su tutto il bordo tranne l'uscita x = LX
+        
         fdim = self.mesh.topology.dim - 1
         self.mesh.topology.create_connectivity(fdim, fdim + 1)
         outlet = mesh.locate_entities_boundary(
@@ -104,7 +101,6 @@ class AdvDiffFOM:
         dofs = fem.locate_dofs_topological((W.sub(0), Vb), fdim, facets)
 
         def boundary_data(k):
-            """k = 0, 1: ingresso lungo x, y; k = 2, 3, 4: rotazione dei cilindri."""
             def f(x):
                 val = np.zeros((2, x.shape[1]))
                 if k < 2:
@@ -145,7 +141,6 @@ class AdvDiffFOM:
         A.destroy()
 
     def _to_nodes(self, values):
-        """Dalla numerazione dei gdl di DOLFINx a quella di self.nodes."""
         out = np.empty_like(values)
         out[self._perm] = values
         return out
@@ -155,11 +150,9 @@ class AdvDiffFOM:
         return np.r_[np.cos(alpha), np.sin(alpha), mu]
 
     def velocity(self, mu, alpha):
-        """Velocità b nei nodi, di forma (2, Nh)."""
         return np.tensordot(self._weights(mu, alpha), self._b_nodes, 1)
 
     def solve(self, mu, theta):
-        """Concentrazione u in R^Nh per mu = [c1,c2,c3], theta = [kappa,alpha]."""
         kappa, alpha = theta
         A = self._K.copy()
         A.scale(kappa)
@@ -173,7 +166,6 @@ class AdvDiffFOM:
         return u
 
     def to_function(self, u):
-        """Vettore nodale -> fem.Function, per usarlo in altre forme di FEniCS."""
         f = fem.Function(self.V, name="u")
         f.x.array[:] = u[self._perm]
         return f
