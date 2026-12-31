@@ -39,7 +39,7 @@ def make_mesh(h=H, n_smooth=40):
             d = np.minimum(d, np.linalg.norm(p - c, axis=1) - RADIUS)
         return d
 
-    # Reticolo esagonale all'interno, poi regolarizzato (smoothing laplaciano)
+    # Reticolo esagonale all'interno, poi regolarizzato 
     gx, gy = np.meshgrid(np.arange(0, LX, h), np.arange(0, LY, h * 3**0.5 / 2))
     gx[1::2] += h / 2
     inner = np.column_stack([gx.ravel(), gy.ravel()])
