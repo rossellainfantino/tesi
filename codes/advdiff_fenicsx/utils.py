@@ -49,8 +49,6 @@ def solve_many(mu, theta, h=H, processes=None):
     ctx = get_context("spawn")
     with ctx.Pool(processes or os.cpu_count(), _init_worker, (h,)) as pool:
         out = np.array(pool.map(_solve_worker, list(zip(mu, theta)), 20))
-        # Chiusura ordinata: l'uscita dal "with" ucciderebbe i processi e
-        # PETSc stamperebbe un errore per ognuno
         pool.close()
         pool.join()
     return out
