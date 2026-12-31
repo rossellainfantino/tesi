@@ -70,16 +70,11 @@ def make_mesh(h=H, n_smooth=40):
 
 
 class AdvDiffFOM:
-    """Solutore a elementi finiti (DOLFINx) per la concentrazione u.
-
-    I vettori in ingresso e in uscita seguono la numerazione di self.nodes;
-    DOLFINx rinumera i gdl al suo interno e self._perm fa da traduttore.
-    """
+    """Solutore a elementi finiti (DOLFINx) per la concentrazione u."""
 
     def __init__(self, h=H):
         self.nodes, self.cells = make_mesh(h)
         self.Nh = len(self.nodes)
-        # COMM_SELF: ogni processo risolve da solo i propri problemi
         self.mesh = mesh.create_mesh(
             MPI.COMM_SELF, cells=self.cells.astype(np.int64), x=self.nodes,
             e=basix.ufl.element("Lagrange", "triangle", 1, shape=(2,)))
